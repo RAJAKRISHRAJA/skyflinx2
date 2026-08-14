@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #F4F2E9;
+  color: #26301F;
+  font-family: 'Work Sans', sans-serif;
+}
+
+::selection {
+  background-color: #D9A441;
+  color: #26301F;
+}
+
+.font-display {
+  font-family: 'Fraunces', serif;
+}
+
+/* Masonry grid using CSS columns, à la Pinterest */
+.masonry {
+  column-count: 2;
+  column-gap: 1.1rem;
+}
+@media (min-width: 640px) {
+  .masonry { column-count: 3; }
+}
+@media (min-width: 900px) {
+  .masonry { column-count: 4; }
+}
+@media (min-width: 1280px) {
+  .masonry { column-count: 5; }
+}
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.1rem;
+}
+
+/* recipe-card corner fold, the signature detail */
+.card-fold {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 26px 26px 0;
+  border-color: transparent #F4F2E9 transparent transparent;
+  filter: drop-shadow(-1px 1px 1px rgba(0,0,0,0.15));
+  transition: border-color 0.2s ease;
+}
+
+.tag-pill {
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.02em;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-rise {
+  animation: rise 0.4s ease both;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #B5441E;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise { animation: none; }
+}
